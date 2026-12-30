@@ -12,7 +12,7 @@ const files={"a":["a0.bin"],"b":["b2-0.bin","b2-1.bin","b2-2.bin","b2-3.bin","b2
  for(const part of parts){const res=await fetch(part,{credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)throw Error('download');chunks.push(new Uint8Array(await res.arrayBuffer()));progress.value++;}
  const payload=new Uint8Array(chunks.reduce((n,x)=>n+x.length,0));let offset=0;for(const x of chunks){payload.set(x,offset);offset+=x.length;}
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:payload.slice(0,12)},key,payload.subarray(12));progress.value++;
- const frame=document.createElement('iframe');frame.title='Новогоднее поздравление';frame.allow='autoplay; fullscreen';frame.srcdoc=new TextDecoder().decode(plain);document.body.appendChild(frame);
+ const frame=document.createElement('iframe');frame.title='Новогоднее поздравление';frame.allow='autoplay; fullscreen';let html=new TextDecoder().decode(plain);if(gift==='b')html=html.replace('dur*(1-coverage(ranges,dur))<=Math.max(.35,Math.min(3,dur*.025))','coverage(ranges,dur)>=.9');frame.srcdoc=html;document.body.appendChild(frame);
  document.getElementById('loading').hidden=true;
  }catch(e){status.textContent='Не удалось открыть подарок. Проверьте интернет и нажмите «Повторить». ';progress.hidden=true;const b=document.createElement('button');b.textContent='Повторить';b.onclick=()=>location.reload();document.querySelector('main').appendChild(b);}
 })();
